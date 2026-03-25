@@ -1,0 +1,20 @@
+Arquivos de Sistema Operacional (Mac e Windows)
+
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+Pastas de Editores de Código (VS Code, IntelliJ, etc)
+
+.vscode/
+.idea/
+*.suo
+.ntvs
+*.njsproj
+*.sln
+*.sw?
+
+Arquivos de log
+
+*.log

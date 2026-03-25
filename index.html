@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Luís Guilherme Thimoteo | Aulas de Tênis</title>
+  <!-- Importando o Tailwind CSS para o visual -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Importando os Ícones Lucide -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    html { scroll-behavior: smooth; }
+    /* Estilização para os botões de seleção de dias */
+    input[type="checkbox"]:checked + span {
+      background-color: #10b981; /* emerald-500 */
+      color: white;
+      border-color: #10b981;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    }
+
+    /* Ocultar barra de rolagem visual do carrossel para ficar mais limpo */
+    .hide-scroll-bar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .hide-scroll-bar::-webkit-scrollbar {
+      display: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-slate-50 font-sans text-slate-800 selection:bg-emerald-200 relative">
+
+  <!-- Botão Flutuante do WhatsApp -->
+  <button
+    onclick="openModal()"
+    class="fixed bottom-6 right-6 z-50 bg-green-500 text-white p-4 rounded-full shadow-lg hover:bg-green-600 hover:scale-110 transition-all duration-300 flex items-center justify-center group cursor-pointer"
+    aria-label="Agendar Aula"
+  >
+    <i data-lucide="message-circle" class="w-7 h-7"></i>
+    <span class="max-w-0 overflow-hidden whitespace-nowrap group-hover:max-w-xs transition-all duration-300 ease-in-out group-hover:ml-2 group-hover:pr-2 font-medium">
+      Agendar Aula
+    </span>
+  </button>
+
+  <!-- Header / Navegação -->
+  <header class="bg-white shadow-sm sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-20">
+        <div class="flex items-center gap-2 text-emerald-700">
+          <div class="bg-emerald-100 p-2 rounded-full">
+            <i data-lucide="activity" class="text-emerald-600 w-6 h-6"></i>
+          </div>
+          <span class="font-bold text-xl tracking-tight uppercase">Luís Guilherme Thimoteo <span class="text-slate-400 font-light text-sm hidden sm:inline">| Tênis</span></span>
+        </div>
+
+        <!-- Menu Desktop -->
+        <nav class="hidden md:flex space-x-8">
+          <a href="#sobre" class="text-slate-600 hover:text-emerald-600 font-medium transition-colors">Sobre</a>
+          <a href="#metodologia" class="text-slate-600 hover:text-emerald-600 font-medium transition-colors">Metodologia</a>
+          <a href="#mural" class="text-slate-600 hover:text-emerald-600 font-medium transition-colors">Mural</a>
+          <a href="#horarios" class="text-slate-600 hover:text-emerald-600 font-medium transition-colors">Horários</a>
+        </nav>
+
+        <div class="hidden md:flex items-center gap-5">
+          <a href="#" target="_blank" rel="noopener noreferrer" class="link-instagram text-slate-400 hover:text-emerald-500 transition-colors" aria-label="Instagram">
+            <i data-lucide="instagram" class="w-5 h-5"></i>
+          </a>
+          <button
+            onclick="openModal()"
+            class="bg-emerald-600 text-white px-5 py-2.5 rounded-full font-medium hover:bg-emerald-700 transition-colors shadow-sm flex items-center gap-2"
+          >
+            Fale Comigo <i data-lucide="chevron-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <!-- Botões Mobile (Menu e Instagram) -->
+        <div class="flex items-center gap-4 md:hidden">
+          <a href="#" target="_blank" rel="noopener noreferrer" class="link-instagram text-slate-400 hover:text-emerald-500 transition-colors" aria-label="Instagram">
+            <i data-lucide="instagram" class="w-5 h-5"></i>
+          </a>
+          <button class="text-slate-600" onclick="toggleMenu()">
+            <i data-lucide="menu" id="menu-icon" class="w-7 h-7"></i>
+            <i data-lucide="x" id="close-icon" class="w-7 h-7 hidden"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Menu Mobile (Oculto por padrão) -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 px-4 pt-2 pb-6 shadow-lg absolute w-full left-0">
+      <a href="#sobre" onclick="toggleMenu()" class="block py-3 text-slate-600 font-medium border-b border-slate-50">Sobre</a>
+      <a href="#metodologia" onclick="toggleMenu()" class="block py-3 text-slate-600 font-medium border-b border-slate-50">Metodologia</a>
+      <a href="#mural" onclick="toggleMenu()" class="block py-3 text-slate-600 font-medium border-b border-slate-50">Mural</a>
+      <a href="#horarios" onclick="toggleMenu()" class="block py-3 text-slate-600 font-medium border-b border-slate-50">Horários</a>
+      <button
+        onclick="toggleMenu(); openModal();"
+        class="mt-4 w-full bg-emerald-600 text-white px-5 py-3 rounded-xl font-medium text-center flex items-center justify-center gap-2"
+      >
+        <i data-lucide="message-circle" class="w-5 h-5"></i> Agendar via WhatsApp
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative bg-slate-900 text-white overflow-hidden min-h-[85vh] flex items-center">
+    <!-- Imagem de Fundo (Amigo Sacando) -->
+    <div class="absolute inset-0 z-0">
+      <img
+        src="FOTOST/PISO.jpeg"
+        alt="Fundo sacando bolinha"
+        class="w-full h-full object-cover object-[center_55%]"
+      />
+      <!-- Efeito Vidro Fumê -->
+      <div class="absolute inset-0 bg-slate-950/70"></div>
+      <div class="absolute inset-0 shadow-[inset_0_0_150px_rgba(0,0,0,2)]"></div>
+    </div>
+
+    <div class="relative z-10 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-24 flex flex-col items-start">
+      <span class="bg-emerald-500/20 text-emerald-300 font-semibold tracking-wide px-4 py-1.5 rounded-full text-sm mb-6 border border-emerald-500/30 shadow-sm backdrop-blur-sm">
+        Aulas para todos os níveis
+      </span>
+      <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight mb-6 leading-tight max-w-3xl">
+        Eleve o seu jogo de tênis ao <span class="text-emerald-400">próximo nível.</span>
+      </h1>
+      <p class="text-lg md:text-xl text-slate-300 mb-10 max-w-2xl leading-relaxed">
+        Aprenda as melhores técnicas, melhore seu condicionamento físico e divirta-se em quadra com aulas personalizadas focadas nos seus objetivos.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
+        <button
+          onclick="openModal()"
+          class="w-full sm:w-auto bg-emerald-500 text-slate-900 px-8 py-4 rounded-full font-bold hover:bg-emerald-400 hover:scale-105 transition-all shadow-[0_0_20px_rgba(16,185,129,0.3)] flex items-center justify-center gap-2 text-lg"
+        >
+          <i data-lucide="message-circle" class="w-6 h-6"></i> Agendar Minha Primeira Aula
+        </button>
+        <a
+          href="#horarios"
+          class="w-full sm:w-auto bg-white/10 text-white border border-white/20 px-8 py-4 rounded-full font-semibold hover:bg-white/20 transition-all flex items-center justify-center backdrop-blur-sm"
+        >
+          Ver Horários
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sobre o Professor -->
+  <section id="sobre" class="py-20 bg-white scroll-mt-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-2 gap-12 items-center">
+        <div class="relative group">
+          <div class="aspect-[4/5] bg-slate-200 rounded-3xl overflow-hidden shadow-2xl relative">
+            <img
+              src="FOTOST/TROFEU.jpeg"
+              alt="Professor"
+              class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+            />
+          </div>
+          <div class="absolute -bottom-6 -right-6 bg-emerald-100 p-6 rounded-3xl border-4 border-white shadow-xl transition-transform duration-300 hover:-translate-y-2">
+            <div class="flex items-center gap-4">
+              <div class="bg-emerald-500 text-white p-3 rounded-full">
+                <i data-lucide="award" class="w-7 h-7"></i>
+              </div>
+              <div>
+                <p class="font-bold text-2xl text-slate-800">+10</p>
+                <p class="text-sm font-medium text-slate-600">Anos de Experiência</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h2 class="text-emerald-600 font-bold tracking-wider uppercase text-sm mb-3">Conheça seu Coach</h2>
+          <h3 class="text-3xl md:text-4xl font-bold mb-6 text-slate-800">Prazer, eu sou o Luís Guilherme Thimoteo</h3>
+          <p class="text-slate-600 mb-6 text-lg leading-relaxed">
+            Sou apaixonado por tênis e dedico minha vida a ensinar este esporte maravilhoso. Meu objetivo é fazer com que cada aluno, independente da idade ou nível de habilidade, atinja seu potencial máximo enquanto se diverte em quadra.
+          </p>
+          <ul class="space-y-4 mb-8">
+            <li class="flex items-start gap-3">
+              <div class="bg-emerald-100 p-1.5 rounded-full mt-1 text-emerald-600"><i data-lucide="check" class="w-4 h-4"></i></div>
+              <span class="text-slate-700">Professor certificado pela Confederação de Tênis.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <div class="bg-emerald-100 p-1.5 rounded-full mt-1 text-emerald-600"><i data-lucide="check" class="w-4 h-4"></i></div>
+              <span class="text-slate-700">Experiência com iniciação infantil e adultos.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <div class="bg-emerald-100 p-1.5 rounded-full mt-1 text-emerald-600"><i data-lucide="check" class="w-4 h-4"></i></div>
+              <span class="text-slate-700">Treinamentos focados em biomecânica e prevenção de lesões.</span>
+            </li>
+          </ul>
+
+          <div class="flex items-center gap-3 text-emerald-700 font-medium bg-emerald-50 p-4 rounded-2xl border border-emerald-100">
+            <i data-lucide="map-pin" class="text-emerald-500 w-8 h-8 shrink-0"></i>
+            <span><strong>Área de atuação:</strong> Clube de Campo Empyreo, Quadras em Leme-SP (para aulas particulares, o local pode variar conforme a disponibilidade).</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Metodologia de Ensino -->
+  <section id="metodologia" class="py-20 bg-slate-900 text-white scroll-mt-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-emerald-500 font-bold tracking-wider uppercase text-sm mb-3">Como Funciona</h2>
+        <h3 class="text-3xl md:text-4xl font-bold mb-4">Minha Metodologia de Ensino</h3>
+        <p class="text-slate-400 max-w-2xl mx-auto text-lg">Um passo a passo estruturado para garantir sua evolução contínua, desde os fundamentos até as estratégias avançadas de jogo.</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8">
+        <!-- Card 1 -->
+        <div class="bg-slate-800/50 border border-slate-700 p-8 rounded-3xl hover:bg-slate-800 transition-all duration-300 hover:-translate-y-2">
+          <div class="bg-emerald-500/20 text-emerald-400 w-14 h-14 rounded-2xl flex items-center justify-center mb-6">
+            <i data-lucide="target" class="w-7 h-7"></i>
+          </div>
+          <h4 class="text-xl font-bold mb-3">1. Avaliação e Fundamentos</h4>
+          <p class="text-slate-400 leading-relaxed">
+            Começamos por entender o seu nível atual. Focamos na correção da empunhadura, postura e golpes básicos (forehand e backhand) para criar uma base sólida.
+          </p>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="bg-slate-800/50 border border-slate-700 p-8 rounded-3xl hover:bg-slate-800 transition-all duration-300 relative md:-translate-y-4 hover:-translate-y-6 shadow-xl shadow-slate-900/50">
+          <div class="bg-emerald-500 text-white w-14 h-14 rounded-2xl flex items-center justify-center mb-6 shadow-lg shadow-emerald-500/30">
+            <i data-lucide="zap" class="w-7 h-7"></i>
+          </div>
+          <h4 class="text-xl font-bold mb-3">2. Movimentação e Tática</h4>
+          <p class="text-slate-400 leading-relaxed">
+            O tênis joga-se com as pernas. Trabalhamos o footwork (trabalho de pés), a antecipação, o saque e a transição para a rede, além do posicionamento tático.
+          </p>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="bg-slate-800/50 border border-slate-700 p-8 rounded-3xl hover:bg-slate-800 transition-all duration-300 hover:-translate-y-2">
+          <div class="bg-emerald-500/20 text-emerald-400 w-14 h-14 rounded-2xl flex items-center justify-center mb-6">
+            <i data-lucide="trophy" class="w-7 h-7"></i>
+          </div>
+          <h4 class="text-xl font-bold mb-3">3. Prática e Jogo Real</h4>
+          <p class="text-slate-400 leading-relaxed">
+            Colocamos tudo em prática com simulações de pontos, tie-breaks e jogos. Foco no controle mental, estratégias contra diferentes oponentes e, acima de tudo, diversão!
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mural de Turmas (Carrossel) -->
+  <section id="mural" class="py-20 bg-white scroll-mt-20 border-b border-slate-100">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <h2 class="text-emerald-600 font-bold tracking-wider uppercase text-sm mb-3">Nossas Turmas</h2>
+        <h3 class="text-3xl font-bold text-slate-800 mb-4">Mural de Alunos</h3>
+        <p class="text-slate-600 max-w-2xl mx-auto">Conheça algumas das turmas formadas e momentos marcantes das nossas aulas. <strong>Clique na foto</strong> para ver a data!</p>
+      </div>
+
+      <!-- Carrossel Wrapper -->
+      <div class="relative w-full group">
+
+        <!-- Container com rolagem horizontal e scroll-smooth -->
+        <div id="carouselTrack" class="flex overflow-x-auto snap-x snap-mandatory gap-6 pb-4 hide-scroll-bar scroll-smooth">
+
+          <!-- Foto 1 -->
+          <div class="snap-center shrink-0 w-72 sm:w-80 relative rounded-2xl overflow-hidden shadow-lg cursor-pointer bg-slate-200" onclick="toggleDate(this)">
+            <img src="https://images.unsplash.com/photo-1599474924187-334a4ae5bd3c?auto=format&fit=crop&q=80&w=600" alt="Turma Iniciante" class="w-full h-80 object-cover transition-transform duration-500 hover:scale-105" />
+
+            <div class="date-overlay absolute inset-0 bg-slate-900/85 flex flex-col items-center justify-center opacity-0 transition-opacity duration-300">
+              <i data-lucide="calendar-check" class="text-emerald-400 w-10 h-10 mb-3"></i>
+              <p class="text-white font-bold text-xl text-center px-4">Turma Iniciante</p>
+              <p class="text-emerald-300 font-medium mt-2">15 de Março, 2024</p>
+              <p class="text-slate-400 text-xs mt-6 uppercase tracking-wider">(Clique para fechar)</p>
+            </div>
+          </div>
+
+          <!-- Foto 2 -->
+          <div class="snap-center shrink-0 w-72 sm:w-80 relative rounded-2xl overflow-hidden shadow-lg cursor-pointer bg-slate-200" onclick="toggleDate(this)">
+            <img src="https://images.unsplash.com/photo-1574629810360-7efbb1925828?auto=format&fit=crop&q=80&w=600" alt="Duplas Mistas" class="w-full h-80 object-cover transition-transform duration-500 hover:scale-105" />
+
+            <div class="date-overlay absolute inset-0 bg-slate-900/85 flex flex-col items-center justify-center opacity-0 transition-opacity duration-300">
+              <i data-lucide="calendar-check" class="text-emerald-400 w-10 h-10 mb-3"></i>
+              <p class="text-white font-bold text-xl text-center px-4">Duplas Mistas</p>
+              <p class="text-emerald-300 font-medium mt-2">10 de Janeiro, 2024</p>
+              <p class="text-slate-400 text-xs mt-6 uppercase tracking-wider">(Clique para fechar)</p>
+            </div>
+          </div>
+
+          <!-- Foto 3 -->
+          <div class="snap-center shrink-0 w-72 sm:w-80 relative rounded-2xl overflow-hidden shadow-lg cursor-pointer bg-slate-200" onclick="toggleDate(this)">
+            <img src="https://images.unsplash.com/photo-1530915365347-238714eb13df?auto=format&fit=crop&q=80&w=600" alt="Avançado Empyreo" class="w-full h-80 object-cover transition-transform duration-500 hover:scale-105" />
+
+            <div class="date-overlay absolute inset-0 bg-slate-900/85 flex flex-col items-center justify-center opacity-0 transition-opacity duration-300">
+              <i data-lucide="calendar-check" class="text-emerald-400 w-10 h-10 mb-3"></i>
+              <p class="text-white font-bold text-xl text-center px-4">Avançado Empyreo</p>
+              <p class="text-emerald-300 font-medium mt-2">05 de Dezembro, 2023</p>
+              <p class="text-slate-400 text-xs mt-6 uppercase tracking-wider">(Clique para fechar)</p>
+            </div>
+          </div>
+
+          <!-- Foto 4 -->
+          <div class="snap-center shrink-0 w-72 sm:w-80 relative rounded-2xl overflow-hidden shadow-lg cursor-pointer bg-slate-200" onclick="toggleDate(this)">
+            <img src="https://images.unsplash.com/photo-1622279457486-62dcc4a431d6?auto=format&fit=crop&q=80&w=600" alt="Aulas Particulares" class="w-full h-80 object-cover transition-transform duration-500 hover:scale-105" />
+
+            <div class="date-overlay absolute inset-0 bg-slate-900/85 flex flex-col items-center justify-center opacity-0 transition-opacity duration-300">
+              <i data-lucide="calendar-check" class="text-emerald-400 w-10 h-10 mb-3"></i>
+              <p class="text-white font-bold text-xl text-center px-4">Aulas Particulares</p>
+              <p class="text-emerald-300 font-medium mt-2">Novembro, 2023</p>
+              <p class="text-slate-400 text-xs mt-6 uppercase tracking-wider">(Clique para fechar)</p>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Botões de Navegação (Aparecem ao passar o mouse apenas em telas grandes) -->
+        <button onclick="prevSlide()" class="absolute left-0 md:-left-5 top-1/2 -translate-y-1/2 bg-white text-slate-800 p-3 rounded-full shadow-xl opacity-0 group-hover:opacity-100 transition-opacity z-10 hidden sm:flex items-center justify-center border border-slate-100 hover:text-emerald-600 hover:scale-110" aria-label="Anterior">
+          <i data-lucide="chevron-left" class="w-6 h-6"></i>
+        </button>
+
+        <button onclick="nextSlide()" class="absolute right-0 md:-right-5 top-1/2 -translate-y-1/2 bg-white text-slate-800 p-3 rounded-full shadow-xl opacity-0 group-hover:opacity-100 transition-opacity z-10 hidden sm:flex items-center justify-center border border-slate-100 hover:text-emerald-600 hover:scale-110" aria-label="Próximo">
+          <i data-lucide="chevron-right" class="w-6 h-6"></i>
+        </button>
+
+        <!-- Dica visual para o usuário rolar nas fotos (Apenas Mobile) -->
+        <div class="flex justify-center mt-4 text-slate-400 text-sm items-center gap-2 sm:hidden">
+          <i data-lucide="arrow-left-right" class="w-4 h-4"></i> Deslize para ver mais
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Grade de Horários -->
+  <section id="horarios" class="py-20 bg-slate-50 scroll-mt-20">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <h2 class="text-emerald-600 font-bold tracking-wider uppercase text-sm mb-3">Disponibilidade</h2>
+        <h3 class="text-3xl font-bold text-slate-800 mb-4">Meus Horários de Aulas</h3>
+        <p class="text-slate-600 max-w-2xl mx-auto">Confira minha grade semanal. Os horários podem sofrer alterações, então é sempre bom confirmar a disponibilidade pelo WhatsApp.</p>
+      </div>
+
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-100 overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-800 text-white">
+                <th class="p-5 font-semibold text-lg flex items-center gap-2"><i data-lucide="calendar" class="w-5 h-5"></i> Dia da Semana</th>
+                <th class="p-5 font-semibold text-lg">Manhã</th>
+                <th class="p-5 font-semibold text-lg">Tarde / Noite</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              <tr class="hover:bg-slate-50 transition-colors">
+                <td class="p-5 font-medium text-slate-800">Segunda-feira</td>
+                <td class="p-5 text-slate-600"><span class="flex items-center gap-2"><i data-lucide="clock" class="w-4 h-4 text-emerald-500"></i> 07:00 - 11:00</span></td>
+                <td class="p-5 text-slate-600"><span class="flex items-center gap-2"><i data-lucide="clock" class="w-4 h-4 text-emerald-500"></i> 16:00 - 21:00</span></td>
+              </tr>
+              <tr class="hover:bg-slate-50 transition-colors">
+                <td class="p-5 font-medium text-slate-800">Terça-feira</td>
+                <td class="p-5 text-slate-600"><span class="flex items-center gap-2"><i data-lucide="clock" class="w-4 h-4 text-emerald-500"></i> 08:00 - 12:00</span></td>
+                <td class="p-5 text-slate-600"><span class="flex items-center gap-2"><i data-lucide="clock" class="w-4 h-4 text-emerald-500"></i> 17:00 - 22:00</span></td>
+              </tr>
+              <tr class="hover:bg-slate-50 transition-colors">
+                <td class="p-5 font-medium text-slate-800">Quarta-feira</td>
+                <td class="p-5 text-slate-600"><span class="flex items-center gap-2"><i data-lucide="clock" class="w-4 h-4 text-emerald-500"></i> 07:00 - 11:00</span></td>
+                <td class="p-5 text-slate-600"><span class="flex items-center gap-2"><i data-lucide="clock" class="w-4 h-4 text-emerald-500"></i> 16:00 - 21:00</span></td>
+              </tr>
+              <tr class="hover:bg-slate-50 transition-colors">
+                <td class="p-5 font-medium text-slate-800">Quinta-feira</td>
+                <td class="p-5 text-slate-600"><span class="flex items-center gap-2"><i data-lucide="clock" class="w-4 h-4 text-emerald-500"></i> 08:00 - 12:00</span></td>
+                <td class="p-5 text-slate-600"><span class="flex items-center gap-2"><i data-lucide="clock" class="w-4 h-4 text-emerald-500"></i> 17:00 - 22:00</span></td>
+              </tr>
+              <tr class="hover:bg-slate-50 transition-colors">
+                <td class="p-5 font-medium text-slate-800">Sexta-feira</td>
+                <td class="p-5 text-slate-600"><span class="flex items-center gap-2"><i data-lucide="clock" class="w-4 h-4 text-emerald-500"></i> 07:00 - 12:00</span></td>
+                <td class="p-5 text-slate-600"><span class="flex items-center gap-2"><i data-lucide="clock" class="w-4 h-4 text-emerald-500"></i> 15:00 - 19:00</span></td>
+              </tr>
+              <tr class="hover:bg-slate-50 transition-colors">
+                <td class="p-5 font-medium text-slate-800">Sábado</td>
+                <td class="p-5 text-slate-600"><span class="flex items-center gap-2"><i data-lucide="clock" class="w-4 h-4 text-emerald-500"></i> 08:00 - 14:00</span></td>
+                <td class="p-5 text-slate-600"><span class="flex items-center gap-2"><i data-lucide="clock" class="w-4 h-4 text-emerald-500"></i> 14:00 - 22:00</span></td>
+              </tr>
+              <tr class="hover:bg-slate-50 transition-colors">
+                <td class="p-5 font-medium text-slate-800">Domingo</td>
+                <td class="p-5 text-slate-400 italic">Descanso</td>
+                <td class="p-5 text-slate-400 italic">Descanso</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="bg-emerald-50 p-6 text-center border-t border-emerald-100">
+          <p class="text-emerald-800 font-medium mb-3">Achou um horário perfeito para você?</p>
+          <button
+            onclick="openModal()"
+            class="inline-flex items-center gap-2 bg-emerald-600 text-white px-6 py-2.5 rounded-full font-semibold hover:bg-emerald-700 transition-colors shadow-sm"
+          >
+            <i data-lucide="message-circle" class="w-5 h-5"></i> Consultar Vaga
+          </button>
+        </div>
+      </div>
+
+      <!-- Políticas de Aula -->
+      <div class="mt-8 bg-slate-200/50 border border-slate-200 rounded-2xl p-6 flex flex-col sm:flex-row gap-4 items-start sm:items-center">
+        <div class="bg-white p-3 rounded-full text-slate-500 shrink-0 shadow-sm border border-slate-100">
+          <i data-lucide="info" class="text-emerald-600 w-6 h-6"></i>
+        </div>
+        <div>
+          <h4 class="font-bold text-slate-700 mb-1">Política de Chuvas e Faltas</h4>
+          <p class="text-slate-600 text-sm leading-relaxed">
+            As aulas <strong>não são canceladas</strong> devido às condições climáticas, mas sim <strong>remarcadas</strong>. Caso o aluno não compareça à aula agendada sem justificativa, ela será contabilizada como aula "faltada".
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer / Contato Final -->
+  <footer class="bg-slate-900 text-slate-400 py-12 border-t border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
+      <div class="flex items-center gap-2 text-white">
+        <i data-lucide="activity" class="text-emerald-500 w-6 h-6"></i>
+        <span class="font-bold text-xl tracking-tight uppercase">Luís Guilherme Thimoteo</span>
+      </div>
+
+      <div class="text-sm text-center md:text-left">
+        <p>© <span id="ano-atual"></span> Luís Guilherme Thimoteo - Aulas de Tênis.</p>
+        <p class="mt-1">Todos os direitos reservados.</p>
+      </div>
+
+      <div class="flex gap-4">
+        <a href="#" target="_blank" rel="noopener noreferrer" class="link-instagram hover:text-emerald-400 transition-colors bg-slate-800 p-2.5 rounded-full" aria-label="Instagram">
+          <i data-lucide="instagram" class="w-5 h-5"></i>
+        </a>
+        <a href="#" target="_blank" rel="noopener noreferrer" class="link-whatsapp-direto hover:text-emerald-400 transition-colors bg-slate-800 p-2.5 rounded-full" aria-label="WhatsApp">
+          <i data-lucide="message-circle" class="w-5 h-5"></i>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal de Agendamento (Oculto por padrão) -->
+  <div id="agendamento-modal" class="fixed inset-0 z-[60] flex items-center justify-center p-4 sm:p-6 hidden">
+    <!-- Overlay fumê do modal -->
+    <div
+      class="absolute inset-0 bg-slate-900/60 backdrop-blur-sm cursor-pointer"
+      onclick="closeModal()"
+    ></div>
+
+    <div class="relative bg-white w-full max-w-lg rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[95vh] sm:max-h-[90vh]">
+      <div class="bg-emerald-600 px-6 py-4 flex justify-between items-center text-white shrink-0">
+        <h3 class="font-bold text-xl">Agendar Aula</h3>
+        <button
+          onclick="closeModal()"
+          class="text-emerald-100 hover:text-white hover:bg-emerald-500 p-1.5 rounded-full transition-colors"
+          aria-label="Fechar"
+        >
+          <i data-lucide="x" class="w-6 h-6"></i>
+        </button>
+      </div>
+
+      <div class="p-6 overflow-y-auto">
+        <p class="text-slate-600 mb-6 text-sm">
+          Preencha os dados abaixo para enviar uma mensagem estruturada direto para o WhatsApp do professor.
+        </p>
+
+        <form id="agendamentoForm" onsubmit="handleAgendar(event)" class="space-y-5">
+          <!-- Nome -->
+          <div>
+            <label for="nome" class="block text-sm font-semibold text-slate-700 mb-1.5">Seu Nome</label>
+            <input
+              type="text"
+              id="nome"
+              name="nome"
+              required
+              class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition-all"
+              placeholder="Ex: João da Silva"
+            />
+          </div>
+
+          <!-- Nível -->
+          <div>
+            <label for="nivel" class="block text-sm font-semibold text-slate-700 mb-1.5">Seu nível no tênis</label>
+            <select
+              id="nivel"
+              name="nivel"
+              class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition-all"
+            >
+              <option value="Iniciante">Iniciante (Nunca joguei ou joguei pouco)</option>
+              <option value="Intermediário">Intermediário (Já troco bolas)</option>
+              <option value="Avançado">Avançado (Jogo torneios/competitivo)</option>
+            </select>
+          </div>
+
+          <!-- Material / Equipamento -->
+          <div>
+            <label for="material" class="block text-sm font-semibold text-slate-700 mb-1.5">Você possui material para jogar?</label>
+            <select
+              id="material"
+              name="material"
+              class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition-all"
+            >
+              <option value="Não tenho material">Não tenho material</option>
+              <option value="Tenho só raquete">Tenho só raquete</option>
+              <option value="Tenho raquete completa (antivibrador, overgrip, etc.)">Tenho raquete completa (antivibrador, overgrip, etc.)</option>
+            </select>
+          </div>
+
+          <!-- Local da Aula -->
+          <div>
+            <label for="local" class="block text-sm font-semibold text-slate-700 mb-1.5">Local da Aula</label>
+            <input
+              type="text"
+              id="local"
+              name="local"
+              class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition-all"
+              placeholder="Ex: No meu condomínio, Clube X, A combinar..."
+            />
+          </div>
+
+          <!-- Dias Disponíveis -->
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-2">Dias que você tem disponibilidade</label>
+            <div class="flex flex-wrap gap-2">
+              <label class="cursor-pointer">
+                <input type="checkbox" name="dias" value="Segunda" class="peer sr-only">
+                <span class="px-4 py-2 rounded-lg text-sm font-medium transition-all border bg-white text-slate-600 border-slate-200">Seg</span>
+              </label>
+              <label class="cursor-pointer">
+                <input type="checkbox" name="dias" value="Terça" class="peer sr-only">
+                <span class="px-4 py-2 rounded-lg text-sm font-medium transition-all border bg-white text-slate-600 border-slate-200">Ter</span>
+              </label>
+              <label class="cursor-pointer">
+                <input type="checkbox" name="dias" value="Quarta" class="peer sr-only">
+                <span class="px-4 py-2 rounded-lg text-sm font-medium transition-all border bg-white text-slate-600 border-slate-200">Qua</span>
+              </label>
+              <label class="cursor-pointer">
+                <input type="checkbox" name="dias" value="Quinta" class="peer sr-only">
+                <span class="px-4 py-2 rounded-lg text-sm font-medium transition-all border bg-white text-slate-600 border-slate-200">Qui</span>
+              </label>
+              <label class="cursor-pointer">
+                <input type="checkbox" name="dias" value="Sexta" class="peer sr-only">
+                <span class="px-4 py-2 rounded-lg text-sm font-medium transition-all border bg-white text-slate-600 border-slate-200">Sex</span>
+              </label>
+              <label class="cursor-pointer">
+                <input type="checkbox" name="dias" value="Sábado" class="peer sr-only">
+                <span class="px-4 py-2 rounded-lg text-sm font-medium transition-all border bg-white text-slate-600 border-slate-200">Sáb</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Horário Preferido -->
+          <div>
+            <label for="horario" class="block text-sm font-semibold text-slate-700 mb-1.5">Horário de Preferência</label>
+            <select
+              id="horario"
+              name="horario"
+              class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition-all"
+            >
+              <option value="Manhã (07h - 12h)">Manhã (07h - 12h)</option>
+              <option value="Tarde (14h - 18h)">Tarde (14h - 18h)</option>
+              <option value="Noite (18h - 22h)">Noite (18h - 22h)</option>
+              <option value="Tenho horário flexível">Tenho horário flexível</option>
+            </select>
+          </div>
+
+          <!-- Aviso sobre vagas -->
+          <div class="bg-amber-50 border border-amber-200 rounded-xl p-4 flex gap-3 mt-4">
+            <i data-lucide="info" class="text-amber-500 shrink-0 mt-0.5 w-5 h-5"></i>
+            <p class="text-sm text-amber-800 leading-relaxed">
+              <strong>Atenção:</strong> Consultaremos a disponibilidade. É possível que a turma no dia/horário selecionado já esteja cheia.
+            </p>
+          </div>
+        </form>
+      </div>
+
+      <div class="p-6 border-t border-slate-100 bg-slate-50 shrink-0">
+        <button
+          type="submit"
+          form="agendamentoForm"
+          class="w-full bg-green-500 hover:bg-green-600 text-white font-bold py-3.5 px-4 rounded-xl shadow-lg shadow-green-500/30 transition-all flex justify-center items-center gap-2"
+        >
+          <i data-lucide="message-circle" class="w-6 h-6"></i>
+          Enviar para o WhatsApp
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCRIPT DE CONFIGURAÇÃO E LÓGICA DO SITE -->
+  <script>
+    // ==========================================
+    // CONFIGURAÇÕES DO PROFESSOR (ALTERE AQUI!)
+    // ==========================================
+    const nomeProfessor = "Luís Guilherme Thimoteo";
+    const telefoneWhatsApp = "5511999999999"; // Coloque o número real com DDI(55) e DDD
+    const instagramLink = "https://instagram.com/seu_usuario_aqui"; // Link real do Insta
+
+    // Configura ano atual no rodapé
+    document.getElementById('ano-atual').innerText = new Date().getFullYear();
+
+    // Configura links diretos
+    const mensagemPadrao = encodeURIComponent("Olá, professor! Acessei seu site e gostaria de saber mais sobre as aulas de tênis.");
+    const urlWhatsAppDireto = `https://wa.me/${telefoneWhatsApp}?text=${mensagemPadrao}`;
+
+    document.querySelectorAll('.link-whatsapp-direto').forEach(el => el.href = urlWhatsAppDireto);
+    document.querySelectorAll('.link-instagram').forEach(el => el.href = instagramLink);
+
+    // ==========================================
+    // LÓGICA DA INTERFACE (MENUS E MODAL)
+    // ==========================================
+
+    // Função para abrir/fechar menu do celular
+    function toggleMenu() {
+      const menu = document.getElementById('mobile-menu');
+      const iconMenu = document.getElementById('menu-icon');
+      const iconClose = document.getElementById('close-icon');
+
+      menu.classList.toggle('hidden');
+      iconMenu.classList.toggle('hidden');
+      iconClose.classList.toggle('hidden');
+    }
+
+    // Funções do Modal
+    function openModal() {
+      document.getElementById('agendamento-modal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden'; // Evita rolar o fundo
+    }
+
+    function closeModal() {
+      document.getElementById('agendamento-modal').classList.add('hidden');
+      document.body.style.overflow = 'auto'; // Restaura rolagem
+    }
+
+    // Função que envia o formulário preenchido para o WhatsApp
+    function handleAgendar(event) {
+      event.preventDefault(); // Impede a página de recarregar
+
+      const nome = document.getElementById('nome').value;
+      const nivel = document.getElementById('nivel').value;
+      const material = document.getElementById('material').value;
+      const local = document.getElementById('local').value;
+      const horario = document.getElementById('horario').value;
+
+      // Pega os dias marcados (checkbox)
+      const diasCheckbox = document.querySelectorAll('input[name="dias"]:checked');
+      let diasSelecionados = [];
+      diasCheckbox.forEach((cb) => diasSelecionados.push(cb.value));
+
+      const diasStr = diasSelecionados.length > 0 ? diasSelecionados.join(', ') : 'Não especificado';
+      const localStr = local.trim() !== '' ? local : 'A combinar';
+
+      // Monta a mensagem completa
+      const msg = `Olá, professor ${nomeProfessor}!\n\nGostaria de agendar uma aula. Seguem meus dados:\n\n👤 *Nome:* ${nome}\n🎾 *Nível:* ${nivel}\n🎒 *Equipamento:* ${material}\n📍 *Local da Aula:* ${localStr}\n📅 *Dias disponíveis:* ${diasStr}\n⏰ *Horário preferido:* ${horario}\n\n_(Estou ciente de que a vaga está sujeita à disponibilidade da turma)_\n\nAguardo seu retorno!`;
+
+      // Abre o WhatsApp
+      const url = `https://wa.me/${telefoneWhatsApp}?text=${encodeURIComponent(msg)}`;
+      window.open(url, '_blank');
+
+      closeModal();
+    }
+
+    // ==========================================
+    // Função do MURAL: Mostrar/Esconder Data
+    // ==========================================
+    function toggleDate(element) {
+      const overlay = element.querySelector('.date-overlay');
+
+      // Se a data que eu cliquei já estiver visível, eu a escondo
+      if (overlay.classList.contains('opacity-100')) {
+        overlay.classList.replace('opacity-100', 'opacity-0');
+      } else {
+        // Primeiro, eu escondo todas as outras datas que possam estar abertas no mural
+        document.querySelectorAll('.date-overlay').forEach(el => {
+          el.classList.replace('opacity-100', 'opacity-0');
+        });
+        // Por fim, mostro apenas a data da foto atual
+        overlay.classList.replace('opacity-0', 'opacity-100');
+      }
+    }
+
+    // ==========================================
+    // Função do MURAL: Setas do Carrossel
+    // ==========================================
+    function prevSlide() {
+      const track = document.getElementById('carouselTrack');
+      // Rola para a esquerda o tamanho aproximado de uma foto + espaço
+      track.scrollBy({ left: -340, behavior: 'smooth' });
+    }
+
+    function nextSlide() {
+      const track = document.getElementById('carouselTrack');
+      // Rola para a direita o tamanho aproximado de uma foto + espaço
+      track.scrollBy({ left: 340, behavior: 'smooth' });
+    }
+
+    // Inicia a renderização dos ícones (Lucide)
+    lucide.createIcons();
+  </script>
+</body>
+</html>
